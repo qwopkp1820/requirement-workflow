@@ -1,0 +1,44 @@
+# 复制到 requirements/Rxxx-短名/assets/implementation.yaml，填写后删除占位提示。
+# AI 阅读和维护规则见 本次调用的 requirement-workflow/SKILL_DESIGN.md；所有源码路径相对仓库根。
+schema_version: 1
+requirement_id: RXXX
+baseline:
+  revision: "填写提交，或 HEAD 提交加本次工作区修改范围"
+  implementation: proposed # 实现后改为 implemented，并核对实际代码
+  checked_on: "YYYY-MM-DD"
+  evidence: "区分拟议方案、代码核对与运行验证；验收证据链接需求正文"
+scope:
+  summary: "本需求覆盖的行为与边界"
+  entrypoints: [] # 启动命令、配置路径、必要环境；说明哪些只是示例
+  prerequisites: [] # 必须读取的需求正文及 YAML 路径、基线和用途；无则留空
+sources:
+  entry:
+    path: "仓库相对路径"
+    symbols: ["入口函数或配置键"]
+components:
+  producer:
+    role: "输入生产者的职责；外部系统须写明边界"
+    sources: [entry]
+  consumer:
+    role: "消费者的职责"
+    sources: [entry]
+interfaces:
+  - id: input
+    from: [producer]
+    to: [consumer]
+    name: "实际话题、服务、函数或文件接口；说明命名空间/重映射"
+    type: "消息、请求响应、函数签名或文件格式"
+    contract: "关键字段、单位、顺序、坐标系、有效性要求及响应语义"
+    sources: [entry]
+flows:
+  - id: main
+    steps:
+      - "先完成哪项配置和前置检查，再通过 input 交给 consumer"
+      - "谁处理、谁执行、反馈如何返回；按需求补齐其他流程"
+rules:
+  - id: example_condition
+    when: "实际触发条件、阶段或配置"
+    behavior: "执行动作、状态变化、超时或异常处理；用代码核实"
+    sources: [entry]
+gaps:
+  - "待确认事项及下一步；完成核对后删除，无缺口则设为空列表"
